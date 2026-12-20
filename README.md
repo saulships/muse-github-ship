@@ -41,6 +41,20 @@ python -m unittest discover -s tests -v
 
 38 tests, all network calls mocked.
 
+## Versioning
+
+Two numbers, on purpose:
+
+- **Skill version** — `版本：0.4.1` in `SKILL.md`, matching the tags of this
+  repository. It changes when the workflow, rules or references change.
+- **Tool version** — `scripts/verify_ship.py --version` and
+  `scripts/ship_remote.py --version` print `1.0.0`. It tracks the scripts'
+  own CLI and JSON schema, and is reported in every JSON payload as
+  `tool.version`.
+
+A newer skill version does not imply a newer tool version, and the reverse
+also holds. Compare both when you diff two installs.
+
 ## License
 
 MIT © saulships. Unofficial community project — not affiliated with or
