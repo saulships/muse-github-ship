@@ -11,6 +11,9 @@ English: [README.md](README.md)。
 
 - **首次上传**：按惯例起名（生态前缀+技能本名）、密钥与私有文件排查、
   建仓、首次推送
+- **推送前扫描**：`scripts/scan_secrets.py` 扫项目里的凭据（内置规则，
+  装了 gitleaks 再加一路引擎），命中退出码为 1；pre-commit、CI 接入与
+  命中后的处理顺序见 `references/secrets.md`
 - **发布前评审**：找检查器假通过、回归保障、证据分级、分发边界
 - **小批次提交**：一批一提交，本地测试覆盖 CI 版本矩阵
 - **核对远端**：`scripts/verify_ship.py`（只读）按当前 HEAD 核对
@@ -35,7 +38,13 @@ git clone https://github.com/saulships/muse-github-ship.git
 python -m unittest discover -s tests -v
 ```
 
-38 个测试，网络请求全部 mock。
+50 个测试，网络请求全部 mock。
+
+## 版本
+
+只有一个版本号：`SKILL.md` 里的 `版本：1.0.0` 与 `scripts/*.py --version`
+输出相同，`tests/test_skill_files.py` 会在两者不一致时失败。JSON 输出里的
+`tool.version` 也是这个值，改行为时在同一个提交里一起改。
 
 ## 许可
 

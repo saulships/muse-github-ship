@@ -11,6 +11,10 @@ CDN reachable — before it tells you "done".
 
 - **First upload**: naming by convention (ecosystem prefix + skill name),
   secret/private-file scan, repo creation, first push
+- **Scan before push**: `scripts/scan_secrets.py` checks the project for
+  credentials (built-in patterns, plus gitleaks when it is installed) and
+  exits 1 on a hit; `references/secrets.md` covers pre-commit, CI and the
+  order of operations after a hit
 - **Review before release**: hunt fake passes in checkers, regression
   coverage, evidence grading, distribution boundaries
 - **Ship in small batches**: one batch per commit, local test matrix
@@ -39,21 +43,14 @@ The skill itself is `SKILL.md` plus `references/` and `scripts/`
 python -m unittest discover -s tests -v
 ```
 
-38 tests, all network calls mocked.
+50 tests, all network calls mocked.
 
 ## Versioning
 
-Two numbers, on purpose:
-
-- **Skill version** — `版本：0.4.1` in `SKILL.md`, matching the tags of this
-  repository. It changes when the workflow, rules or references change.
-- **Tool version** — `scripts/verify_ship.py --version` and
-  `scripts/ship_remote.py --version` print `1.0.0`. It tracks the scripts'
-  own CLI and JSON schema, and is reported in every JSON payload as
-  `tool.version`.
-
-A newer skill version does not imply a newer tool version, and the reverse
-also holds. Compare both when you diff two installs.
+One number. `版本：1.0.0` in `SKILL.md` and `scripts/*.py --version` print the
+same value, and `tests/test_skill_files.py` fails when they drift. Every JSON
+payload reports it as `tool.version`. Bump them together in the commit that
+changes the behaviour.
 
 ## License
 
