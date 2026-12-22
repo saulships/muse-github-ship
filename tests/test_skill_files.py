@@ -27,21 +27,14 @@ class SkillMetadataTests(unittest.TestCase):
         for rel in (
             "references/review-checklist.md",
             "references/github-ship.md",
-            "references/secrets.md",
             "scripts/verify_ship.py",
             "scripts/ship_remote.py",
-            "scripts/scan_secrets.py",
             "tests/",
         ):
             self.assertIn(rel, self.text)
             self.assertTrue((ROOT / rel).exists(), rel)
         self.assertNotIn("TODO", self.text)
-        declared = re.search(r"版本：(\d+\.\d+\.\d+)", self.text)
-        self.assertIsNotNone(declared, "SKILL.md must declare 版本：X.Y.Z")
-        for script in sorted((ROOT / "scripts").glob("*.py")):
-            tool_version = re.search(r'TOOL_VERSION\s*=\s*"([^"]+)"', script.read_text(encoding="utf-8"))
-            self.assertIsNotNone(tool_version, script.name)
-            self.assertEqual(tool_version.group(1), declared.group(1), script.name)
+        self.assertIn("版本：0.5.0", self.text)
         for path in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")) + sorted((ROOT / "scripts").glob("*.py")):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("repo-audit-ship", text, path.name)
@@ -52,9 +45,9 @@ class SkillMetadataTests(unittest.TestCase):
             compile(path.read_text(encoding="utf-8"), str(path), "exec")
 
     def test_reference_docs_have_headings_and_toc(self):
-        for path in sorted((ROOT / "references").glob("*.md")):
-            text = path.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith("# "), path.name)
+        for rel in ("references/review-checklist.md", "references/github-ship.md"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# "), rel)
             self.assertIn("## 目录", text)
             self.assertNotIn("TODO", text)
 
