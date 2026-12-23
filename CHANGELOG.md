@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Add `references/readme-template.md`: README showcase template based on
+  the awesome-readme consensus structure (centered title/tagline, real
+  badges, real screenshots above the fold, feature table, folded details),
+  with badge/screenshot rules and a first-screen checklist. Version 0.6.0.
+
 - Add `scripts/scan_secrets.py` and `references/secrets.md`: pre-push
   credential scan with built-in patterns plus an optional gitleaks engine,
   exit codes 0/1/2, inline `secret-scan-ignore` exemptions, masked output,

@@ -34,7 +34,7 @@ class SkillMetadataTests(unittest.TestCase):
             self.assertIn(rel, self.text)
             self.assertTrue((ROOT / rel).exists(), rel)
         self.assertNotIn("TODO", self.text)
-        self.assertIn("版本：0.5.0", self.text)
+        self.assertIn("版本：0.6.0", self.text)
         for path in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")) + sorted((ROOT / "scripts").glob("*.py")):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("repo-audit-ship", text, path.name)

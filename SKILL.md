@@ -5,7 +5,7 @@ description: 面向 Muse 项目的 GitHub 上传与提交模板：先按需做"�
 
 # Muse GitHub 上传与提交（muse-github-ship）
 
-版本：0.5.0。
+版本：0.6.0。
 
 **适用边界**：本 Skill 是面向 Muse 项目的 GitHub 上传/提交与上线模板，核心覆盖首次建仓、敏感文件检查、commit/push、CI、Pages、Release 与固定标签 CDN；工作流 C 覆盖外部开源贡献与 AI 自动维护仓库；不是 UI 设计或界面生成 Skill。内置的 `references/review-checklist.md` 是发布前的可选体检，适用于规范/组件库/Agent Skill/文档型仓库；普通业务/后端仓库只取假通过排查、测试与 CI 等通用条目，并在评审开头写明裁剪范围。`scripts/verify_ship.py` 只读核对远端状态；建仓、启用 Pages、发 Release 等变更用 `scripts/ship_remote.py`（默认 dry-run，必须 `--apply`）或 `references/github-ship.md` 的配方。
 
@@ -33,6 +33,7 @@ description: 面向 Muse 项目的 GitHub 上传与提交模板：先按需做"�
 | 需要核对远端 CI / Pages / Release / URL 真实状态 | 运行 `scripts/verify_ship.py`（只读，不改远端；默认核对最新工作流是否对应当前分支 HEAD，路径过滤导致不触发时加 `--allow-stale`） |
 | 改端口行为或检查规则前 | 直接读目标仓库的脚本、测试、CI 与生成器源码，别凭文件名猜 |
 | 给外部开源仓库修问题提 PR / AI 自动维护仓库 | `references/external-contribution.md`（工作流 C） |
+| 做/改仓库 README 展示页 | `references/readme-template.md`（热门模板结构：居中标题、真徽章、真截图首屏、功能表格、细节折叠） |
 
 ## 工作流 A：只评审
 
@@ -90,3 +91,4 @@ description: 面向 Muse 项目的 GitHub 上传与提交模板：先按需做"�
 - `references/review-checklist.md`：评审维度、严重度、验收标准与 PR 顺序模板。
 - `references/github-ship.md`：提交/推送命令、GitHub REST API 配方、Pages/Release/CDN 验收与故障排查。
 - `references/external-contribution.md`：外部开源贡献与 AI 自动维护（选问题查占用、复现验收、正规 PR 文稿、跟进合并、开源同类项目范式）。
+- `references/readme-template.md`：README 展示页模板（awesome-readme 共识结构、徽章与截图规则、首屏检查清单）。
