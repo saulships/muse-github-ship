@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-01
+
+- External-contribution workflow updated from live practice: Arena Direct-mode
+  audit prompt template (duplicate-check issues/PRs, at least 10 reproducible
+  problems, no website building, MD file download), audit-package acceptance
+  (Doubao DeepSeek V4.1 Flash reproduces all, coordinator spot-checks),
+  project gate pre-check (accepts PRs / CLA / open-PR cap / regression
+  registry / AI disclosure), security-issue triage (undocumented behaviour is
+  a public bug), and project selection (new projects only, no star limit,
+  no-PR projects eliminated, self-audit only). Version 0.7.0.
+
+
 - Add `references/readme-template.md`: README showcase template based on
   the awesome-readme consensus structure (centered title/tagline, real
   badges, real screenshots above the fold, feature table, folded details),
