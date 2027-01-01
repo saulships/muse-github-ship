@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-01
+
+- Completion signal for local-agent dispatch: task file must require a
+  done marker file (`Downloads\<task-name>-DONE.md` with the report path)
+  as the final step; completion is judged by the marker. No watcher script,
+  no agent-sent messages. Version 0.7.1.
+
 ## [0.7.0] - 2027-01-01
 
 - External-contribution workflow updated from live practice: Arena Direct-mode
