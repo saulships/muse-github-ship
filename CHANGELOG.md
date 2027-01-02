@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2027-01-02
+
+- PR grouping rule: only the same problem may be merged into one PR;
+  different problems are never bundled (same theme/category does not count
+  as the same problem). When a project caps open PRs, queue the rest by
+  severity and submit one by one as slots free up; no rush. Version 0.7.2.
+
 ## [0.7.1] - 2027-01-01
 
 - Completion signal for local-agent dispatch: task file must require a
